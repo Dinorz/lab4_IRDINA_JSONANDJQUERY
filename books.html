@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books Display</title>
+</head>
+<body>
+    <h2>Open Inspect → Console to see the output</h2>
+
+    <script>
+        // Load the JSON data
+        fetch("books.json")
+            .then(response => response.json())
+            .then(data => {
+
+                // (a) Title of the first book
+                console.log("Title of the first book: " + data.books[0].title);
+
+                // (b) Author of the second book
+                console.log("Author of the second book: " + data.books[1].author);
+
+                // (c) Genres of all books
+                console.log("Genres of all books:");
+                data.books.forEach((book, index) => {
+                    console.log(`Book ${index + 1} genres: ${book.genres.join(", ")}`);
+                });
+
+            })
+            .catch(error => console.error("Error loading JSON:", error));
+    </script>
+
+</body>
+</html>
